@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carolyn's House Services | Punta Gorda, Florida</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1B3A5C;
+      --teal: #2A9D8F;
+      --sky: #E8F4F8;
+      --sand: #F5F0E8;
+      --text: #2C2C2C;
+      --light: #6B7280;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: var(--text);
+      background: #fff;
+    }
+
+    /* NAV */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--teal); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--teal);
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: bold !important;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #2A5C8F 100%);
+      color: #fff;
+      padding: 100px 48px;
+      text-align: center;
+    }
+    .hero-tag {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero p {
+      font-family: 'Arial', sans-serif;
+      font-size: 1.1rem;
+      opacity: 0.88;
+      margin-bottom: 40px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    .hero-btn {
+      background: var(--teal);
+      color: #fff;
+      padding: 18px 44px;
+      font-family: 'Arial', sans-serif;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .hero-btn:hover { background: #238a7c; }
+    .hero-secondary {
+      display: block;
+      margin-top: 16px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--sand);
+      border-bottom: 1px solid #e5e0d8;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      color: var(--navy);
+      font-weight: bold;
+    }
+    .trust-item span { font-size: 1.2rem; }
+
+    /* HOW IT WORKS */
+    .section {
+      padding: 80px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.95rem;
+      color: var(--light);
+      margin-bottom: 48px;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .step {
+      text-align: center;
+      padding: 32px 24px;
+      background: var(--sky);
+      border-radius: 12px;
+    }
+    .step-num {
+      width: 52px;
+      height: 52px;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin: 0 auto 16px;
+      font-family: 'Arial', sans-serif;
+    }
+    .step h3 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      color: var(--light);
+      line-height: 1.6;
+    }
+
+    /* PRICING */
+    .pricing-section {
+      background: var(--sky);
+      padding: 80px 48px;
+    }
+    .pricing-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .pricing-card {
+      background: #fff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 36px 28px;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pricing-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-4px);
+    }
+    .pricing-card.featured {
+      border-color: var(--teal);
+      transform: scale(1.04);
+    }
+    .featured-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 4px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .pricing-card h3 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .pricing-visits {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.82rem;
+      color: var(--light);
+      margin-bottom: 20px;
+    }
+    .price {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-period {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.82rem;
+      color: var(--light);
+      margin-bottom: 24px;
+    }
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .pricing-features li {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text);
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pricing-features li::before { content: '✓'; color: var(--teal); font-weight: bold; }
+    .pricing-btn {
+      width: 100%;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Arial', sans-serif;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .pricing-btn:hover { background: var(--teal); }
+    .pricing-card.featured .pricing-btn { background: var(--teal); }
+
+    /* WHAT WE CHECK */
+    .checklist-section {
+      padding: 80px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 60px;
+      align-items: center;
+    }
+    .checklist-text { flex: 1; }
+    .checklist-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .check-item {
+      background: var(--sky);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+    }
+    .check-item span { font-size: 1.1rem; }
+
+    /* CONTACT FORM */
+    .contact-section {
+      background: var(--navy);
+      color: #fff;
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-section .section-tag { color: var(--teal); }
+    .contact-section .section-title { color: #fff; margin-bottom: 12px; }
+    .contact-section p {
+      font-family: 'Arial', sans-serif;
+      opacity: 0.8;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-group label {
+      display: block;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--teal);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+    .form-group select option { background: var(--navy); color: #fff; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .submit-btn {
+      width: 100%;
+      background: var(--teal);
+      color: #fff;
+      padding: 18px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Arial', sans-serif;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: #238a7c; }
+
+    /* FOOTER */
+    footer {
+      background: #111827;
+      color: #6b7280;
+      text-align: center;
+      padding: 32px 48px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px; }
+      .hero h1 { font-size: 2rem; }
+      .steps, .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .checklist-section { flex-direction: column; padding: 60px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .trust-bar { gap: 20px; padding: 20px 24px; }
+      .section { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Carolyn's <span>House Services</span></div>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#what-we-check">What We Check</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-tag">Punta Gorda, Florida</p>
+    <h1>Your Home Is Safe.<br/>We'll Prove It.</h1>
+    <p>Professional home watch services for snowbirds and seasonal homeowners in the Punta Gorda area. We visit, we inspect, we photograph — and we send you the proof.</p>
+    <a href="#contact" class="hero-btn">Request a Free Consultation</a>
+    <span class="hero-secondary">No commitment required · Local · Insured</span>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><span>📍</span> Locally Owned & Operated</div>
+    <div class="trust-item"><span>📸</span> Photo Reports After Every Visit</div>
+    <div class="trust-item"><span>🔒</span> Fully Insured</div>
+    <div class="trust-item"><span>⭐</span> Trusted by Punta Gorda Homeowners</div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <p class="section-tag">Simple Process</p>
+    <h2 class="section-title">Peace of Mind in 3 Steps</h2>
+    <p class="section-sub">We make it easy to protect your Florida home while you're away — no stress, no surprises.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Schedule Your Service</h3>
+        <p>Choose a plan that fits your needs. We'll set up your visit schedule and keep a key on file.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We Visit & Inspect</h3>
+        <p>Carolyn personally visits your home, checking every room, the exterior, AC, plumbing, and more.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>You Receive Your Report</h3>
+        <p>A detailed photo report lands in your inbox the same day. See exactly how your home looks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <div class="pricing-section" id="pricing">
+    <div class="pricing-inner">
+      <p class="section-tag">Simple, Transparent Pricing</p>
+      <h2 class="section-title">Choose Your Plan</h2>
+      <p style="font-family:Arial,sans-serif;color:var(--light);font-size:0.95rem;">All plans include photo reports, same-day notifications, and direct access to Carolyn.</p>
+      <div class="pricing-grid">
+
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <p class="pricing-visits">1 visit per month</p>
+          <div class="price">$75</div>
+          <p class="price-period">per month</p>
+          <ul class="pricing-features">
+            <li>Full interior & exterior inspection</li>
+            <li>Photo report sent same day</li>
+            <li>AC & humidity check</li>
+            <li>Storm damage assessment</li>
+            <li>Direct contact with Carolyn</li>
+          </ul>
+          <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="featured-badge">Most Popular</div>
+          <h3>Standard</h3>
+          <p class="pricing-visits">2 visits per month</p>
+          <div class="price">$125</div>
+          <p class="price-period">per month</p>
+          <ul class="pricing-features">
+            <li>Everything in Basic</li>
+            <li>Bi-weekly visits for more coverage</li>
+            <li>Mail & package collection</li>
+            <li>Landscaping & pool check</li>
+            <li>Priority response to issues</li>
+          </ul>
+          <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Premium</h3>
+          <p class="pricing-visits">4 visits per month (weekly)</p>
+          <div class="price">$175</div>
+          <p class="price-period">per month</p>
+          <ul class="pricing-features">
+            <li>Everything in Standard</li>
+            <li>Weekly visits — maximum protection</li>
+            <li>Vendor coordination (AC, plumber)</li>
+            <li>Emergency response available</li>
+            <li>Seasonal open/close service</li>
+          </ul>
+          <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT WE CHECK -->
+  <section class="checklist-section" id="what-we-check">
+    <div class="checklist-text">
+      <p class="section-tag">Every Visit</p>
+      <h2 class="section-title">What We Check</h2>
+      <p class="section-sub">Every inspection covers your home inside and out. If something needs attention, you'll know the same day — with photos.</p>
+    </div>
+    <div class="checklist-grid">
+      <div class="check-item"><span>❄️</span> AC & Temperature</div>
+      <div class="check-item"><span>💧</span> Plumbing & Leaks</div>
+      <div class="check-item"><span>🏠</span> Roof & Exterior</div>
+      <div class="check-item"><span>🌀</span> Storm Damage</div>
+      <div class="check-item"><span>🔌</span> Electrical Panel</div>
+      <div class="check-item"><span>🌿</span> Lawn & Landscaping</div>
+      <div class="check-item"><span>🏊</span> Pool Condition</div>
+      <div class="check-item"><span>📦</span> Mail & Packages</div>
+      <div class="check-item"><span>🚪</span> Doors & Windows</div>
+      <div class="check-item"><span>🐛</span> Pest Signs</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <p class="section-tag">Get Started Today</p>
+      <h2 class="section-title">Request a Free Consultation</h2>
+      <p>Tell us about your home and we'll reach out within 24 hours to discuss the right plan for you. No commitment required.</p>
+      <form>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="(941) 555-0123" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Property Address in Punta Gorda</label>
+          <input type="text" placeholder="123 Harbor Blvd, Punta Gorda, FL" />
+        </div>
+        <div class="form-group">
+          <label>Which plan interests you?</label>
+          <select>
+            <option value="">Select a plan...</option>
+            <option>Basic — $75/month (1 visit)</option>
+            <option>Standard — $125/month (2 visits)</option>
+            <option>Premium — $175/month (weekly)</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Send My Request →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Carolyn's House Services</strong> · Punta Gorda, Florida · Serving Charlotte County & surrounding areas</p>
+    <p style="margin-top:8px;">© 2026 Carolyn's House Services · All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
