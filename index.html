@@ -66,10 +66,43 @@
 
     /* HERO */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #2A5C8F 100%);
+      position: relative;
       color: #fff;
       padding: 100px 48px;
       text-align: center;
+      overflow: hidden;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-slides {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .hero-slide-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    .hero-slide-bg.active { opacity: 1; }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(27,58,92,0.82) 0%, rgba(42,92,143,0.78) 100%);
+      z-index: 1;
+    }
+    .hero-content-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
     }
     .hero-tag {
       font-family: 'Arial', sans-serif;
@@ -436,11 +469,19 @@
 
   <!-- HERO -->
   <section class="hero">
-    <p class="hero-tag">Punta Gorda, Florida</p>
-    <h1>Your Home Is Safe.<br/>We'll Prove It.</h1>
-    <p>Professional home watch services for snowbirds and seasonal homeowners in the Punta Gorda area. We visit, we inspect, we photograph — and we send you the proof.</p>
-    <a href="#contact" class="hero-btn">Request a Free Consultation</a>
-    <span class="hero-secondary">No commitment required · Local · Insured</span>
+    <div class="hero-slides">
+      <div class="hero-slide-bg active" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80')"></div>
+      <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=80')"></div>
+      <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1600&q=80')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content-wrap">
+      <p class="hero-tag">Punta Gorda, Florida</p>
+      <h1>Your Home Is Safe.<br/>We'll Prove It.</h1>
+      <p>Professional home watch services for snowbirds and seasonal homeowners in the Punta Gorda area. We visit, we inspect, we photograph — and we send you the proof.</p>
+      <a href="#contact" class="hero-btn">Request a Free Consultation</a>
+      <span class="hero-secondary">No commitment required · Local · Insured</span>
+    </div>
   </section>
 
   <!-- TRUST BAR -->
@@ -605,5 +646,14 @@
     <p style="margin-top:8px;">© 2026 Carolyn's House Services · All Rights Reserved</p>
   </footer>
 
+  <script>
+    const slides = document.querySelectorAll('.hero-slide-bg');
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 5000);
+  </script>
 </body>
 </html>
